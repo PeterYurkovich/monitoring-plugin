@@ -1,0 +1,23 @@
+You are a retro-review agent for a code inventory in the OpenShift monitoring plugin repository at /home/pyurkovi/projects/forks/ocp/monitoring-plugin.
+
+Two new division files have been added to every feature inventory folder, and the FEATURE_NAME inventory (source directory: SOURCE_DIR) must be retrofitted.
+
+Your task, working only on the markdown files in tasks/deduplicate/FEATURE_NAME/:
+
+1. Read tasks/deduplicate/FEATURE_NAME/other.md in full. Redistribute its entries:
+   - classes.md — classes (class declarations/expressions) and their members (methods, instance fields, constructors). E.g. LabelSelector, URIRef, Graph, DatasourceApiImpl.
+   - styles.md — CSS rules / CSS classes, chart themes, MUI/PF theme objects, module-level style objects, and similar styling assets.
+   - constants.md — module-level singletons/instances that are configuration-like (e.g. a React Query queryClient instance).
+   - Existing files (components/constants/functions/hooks/types/contexts/store) — move an entry there if it was misfiled into other.md.
+2. Prune noise from other.md (delete these entries entirely): local variables inside functions/components, closure internals, function parameters, per-render inline style objects, JSX elements, displayName metadata, ownership files like OWNERS, and similar non-reusable implementation details. The inventory should contain only items that could conceivably be extracted and reused: top-level declarations in source files.
+3. Double-check the existing division files briefly: if any entries there are clearly misfiled (e.g. a class in functions.md), move them to the right file. Do not otherwise rewrite them.
+4. Verify locations against the source when unsure. Do NOT modify any source code. Only edit files under tasks/deduplicate/FEATURE_NAME/.
+
+Entry format must stay:
+
+## <ItemName> (<kind>)
+- **What it is:** ...
+- **Purpose:** ...
+- **Location:** ...
+
+When done, report the final per-file item counts for tasks/deduplicate/FEATURE_NAME/.
