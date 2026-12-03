@@ -1,0 +1,1 @@
+# alerts — classes inventory
