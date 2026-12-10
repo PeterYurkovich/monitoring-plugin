@@ -37,15 +37,15 @@ This is a **planning artifact only** — no source code was modified.
 | Division   | Total   | High   | Medium | Low    |
 | ---------- | ------- | ------ | ------ | ------ |
 | components | 34      | 7      | 23     | 4      |
-| constants  | 30      | 15     | 13     | 2      |
-| functions  | 37      | 6      | 22     | 9      |
-| hooks      | 13      | 2      | 6      | 5      |
+| constants  | 29      | 14     | 13     | 2      |
+| functions  | 36      | 5      | 22     | 9      |
+| hooks      | 12      | 2      | 5      | 5      |
 | types      | 23      | 5      | 13     | 5      |
 | contexts   | 6       | 1      | 4      | 1      |
 | store      | 7       | 3      | 4      | 0      |
 | classes    | 4       | 1      | 1      | 2      |
 | styles     | 8       | 3      | 3      | 2      |
-| **Total**  | **162** | **43** | **89** | **28** |
+| **Total**  | **159** | **41** | **88** | **30** |
 
 Priority criteria (baked into every candidate entry):
 
@@ -57,16 +57,16 @@ Priority criteria (baked into every candidate entry):
 
 ## High-priority highlights
 
-The 43 High candidates are the recommended starting point for the actual
+The 41 High candidates are the recommended starting point for the actual
 deduplication sessions. Notable clusters:
 
-- **Constants (15 High)** — the largest mechanical win: duplicated
-  `QueryParams` browser-URL keys, fetch timeout defaults/no-timeout sentinels,
-  monitoring context defaults, Prometheus sample counts, duration unit
-  factors, log tenant vocabulary, and plugin API/proxy path prefixes.
+- **Constants (14 High)** — the largest mechanical win: duplicated
+  fetch timeout defaults/no-timeout sentinels, monitoring context defaults,
+  Prometheus sample counts, duration unit factors, log tenant vocabulary,
+  and plugin API/proxy path prefixes.
 - **Functions/Hooks** — duplicated `usePatternFlyTheme`, `useRefWidth`,
-  `useBoolean`, `capitalize`, `formatPrometheusDuration`,
-  `matchesExactLabelClauses` across features.
+  `capitalize`, `formatPrometheusDuration`, and `matchesExactLabelClauses`
+  across features.
 - **Components** — duplicated `DismissibleAlert`, dashboard picker/dropdown,
   toolbar text filter, table attribute filter, alert state counts, and custom
   icons across logging / tracing / troubleshooting / perses-dashboards / alerts.

@@ -21,15 +21,6 @@ Reviewed all 12 feature inventories, including `shared`. Instances are hook defi
   - tracing — `web/src/features/tracing/components/console/utils/ref-width-hook.ts` (same listeners and return tuple shape; uses an object ref and synchronizes the width in an effect).
 - **Priority:** High
 
-## Boolean state (useBoolean)
-
-- **What it is:** A React state hook with stable toggle, set-true, and set-false callbacks.
-- **Purpose:** Logging should adopt the shared tuple API for boolean controls. Use plain `useState` where only the raw setter is needed, or deliberately add a setter to the shared API if a caller needs both.
-- **Instances:**
-  - [shared] shared — `web/src/shared/hooks/useBoolean.ts` (requires an explicit initial boolean and returns a tuple without the raw setter).
-  - logging — `web/src/features/logging/hooks/useBoolean.ts` (same callback behavior; defaults to false and returns an object with the raw setter, used by `useAttributeValueData`).
-- **Priority:** Medium
-
 ## Click-outside dismissal (useDocumentListener)
 
 - **What it is:** Uses a ref containment check in a global click listener to close a menu or suggestion list when the user clicks elsewhere.

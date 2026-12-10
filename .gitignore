@@ -23,7 +23,7 @@ web/po-files/
 .claude/settings.local.json
 _output/
 .tokensave/
-tasks/
+# tasks/
 web/dist-logging/
 .monitoring-plugin-bridge-sa-token
 .loki-service-ca.crt

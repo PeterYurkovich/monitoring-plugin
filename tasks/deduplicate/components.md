@@ -11,15 +11,6 @@ Reviewed all 12 component inventories and spot-checked the source. The candidate
   - shared [shared] — `web/src/shared/components/CustomIcon.tsx` (canonical named glyph, already used by alerting)
 - **Priority:** High
 
-## Dashboard Picker (DashboardDropdown)
-
-- **What it is:** Two copies of the searchable dashboard picker, including the `Tag` renderer, option layout, tag-color assignment, and fallback selection effect.
-- **Purpose:** Consolidate the picker around the `name`, `title`, and `tags` fields, keeping the test ID caller-supplied.
-- **Instances:**
-  - legacy-dashboards — `web/src/features/legacy-dashboards/components/LegacyDashboardDropdown.tsx` (`LegacyDashboardMetadata` and legacy test ID)
-  - perses-dashboards — `web/src/features/perses-dashboards/components/DashboardDropdown.tsx` (`DashboardMetadata` and Perses test ID; otherwise the same implementation)
-- **Priority:** High
-
 ## Dismissible Alert (DismissibleAlert)
 
 - **What it is:** A PatternFly alert that owns its visibility and renders nothing once closed.

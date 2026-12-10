@@ -2,15 +2,6 @@
 
 Reviewed all 12 function inventories and spot-checked source where contracts or implementation details mattered. Entries identify the reusable part, not necessarily the entire enclosing function. Existing calls to shared helpers are not counted as duplicate implementations. Low-priority entries are design opportunities, not drop-in replacements.
 
-## Boolean state callbacks (useBoolean)
-
-- **What it is:** Stable callbacks that set a boolean to true or false or toggle its previous value.
-- **Purpose:** Avoid duplicating UI state transitions. Logging should adopt shared `useBoolean` for the picker; the option loader only uses the raw setter and can use `useState` instead.
-- **Instances:**
-  - logging — `web/src/features/logging/hooks/useBoolean.ts` (`setTrue`, `setFalse`, `toggle`; returns an object with a raw setter and defaults the initial value to false)
-  - shared [shared] — `web/src/shared/hooks/useBoolean.ts` (same callback behavior; returns a tuple and requires an initial value)
-- **Priority:** High
-
 ## Capitalize first character (capitalize)
 
 - **What it is:** Uppercases the first character, preserves the rest verbatim, and returns empty text for falsy input.

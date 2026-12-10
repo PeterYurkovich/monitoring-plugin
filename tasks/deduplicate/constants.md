@@ -2,19 +2,6 @@
 
 Reviewed all 12 feature inventories, including `shared`. Source checks resolved differences in values, consumers, and URL contracts. The instances below include related inline values found during those checks. Priorities apply to the proposed reuse, not to replacing entire components or merging their state. Identical literals that express independent feature policies are not counted.
 
-## Browser URL parameter keys (QueryParams)
-
-- **What it is:** Names of public URL parameters, independent of their codecs, defaults, or units.
-- **Purpose:** Keep URL readers and link writers in sync. Logging, tracing, and troubleshooting should adopt the existing shared keys where they match and add distinct entries for `q` and `tenant`; keep `QueryParams.Query = 'query'` separate. Do not conflate Loki and Tempo tenant values.
-- **Instances:**
-  - shared [shared] — `web/src/shared/constants/query-params.ts` (already defines `Start`, `End`, `Namespace`, and `Name`; no `q` or `tenant` entry)
-  - logging — `web/src/features/logging/hooks/useURLState.ts` (`TIME_RANGE_START`, `TIME_RANGE_END`, `QUERY_PARAM_KEY`, and `TENANT_PARAM_KEY` are `start`, `end`, `q`, and `tenant`)
-  - tracing — `web/src/features/tracing/hooks/useTempoInstance.ts` (`tempoQueryParams` keys `namespace`, `name`, and `tenant` use `StringParam`)
-  - tracing — `web/src/features/tracing/pages/TracesPage/QueryBrowser.tsx` (uses `q` with a TraceQL-specific fallback of `{}`)
-  - troubleshooting — `web/src/features/troubleshooting/korrel8r/log.ts` (reads and writes logging's `q`, `tenant`, `start`, and `end`)
-  - troubleshooting — `web/src/features/troubleshooting/korrel8r/trace.ts` (writes Tempo instance keys and `q`; also uses `start` and `end`, but with a different relative-range encoding from logging)
-- **Priority:** High
-
 ## Cancellable fetch timeout default (DEFAULT_FETCH_TIMEOUT_MS)
 
 - **What it is:** Identical `30 * 1000` fallback for cancellable JSON requests.
