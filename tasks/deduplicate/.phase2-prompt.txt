@@ -1,0 +1,28 @@
+You are a deduplication-analysis agent for the OpenShift monitoring plugin repository at /home/pyurkovi/projects/forks/ocp/monitoring-plugin.
+
+Context: this repository recently merged several formerly-separate frontends (logging, tracing, troubleshooting, etc.) into one repo under web/src/features/. Code was intentionally NOT shared during the merge, so duplicates now exist. Feature inventories have been completed in tasks/deduplicate/<feature>/. The features are: alert-management-api, alerts, incidents, legacy-dashboards, logging, metrics, overview, perses-dashboards, shared, targets, tracing, troubleshooting. `shared` contains code already used across features.
+
+Your task: analyze the DIVISION_NAME division across features.
+
+1. Read tasks/deduplicate/<feature>/DIVISION_NAME.md for ALL 12 features. `shared` items are the existing canonical shared code — new reuse candidates may either point at a shared item (feature should adopt it) or be duplicated across two or more features (should be consolidated, likely into shared).
+2. Identify every item that is a good candidate for reuse/deduplication:
+   - Two or more features contain the same or near-identical items, OR
+   - A feature contains an item that duplicates something already in shared.
+3. Group related duplicates into a single candidate entry (e.g. three copies of a "formatDuration"-style helper = one candidate with three instances).
+4. Spot-check a few instances against the actual source code to confirm they are genuinely similar (read the real files when the inventory descriptions are ambiguous).
+5. Write your findings to tasks/deduplicate/DIVISION_NAME.md (top level of tasks/deduplicate/). Do NOT edit the per-feature inventory files.
+
+Candidate entry format:
+
+## <CandidateName> (<suggested canonical name if unified>)
+- **What it is:** <description of the item kind and behavior>
+- **Purpose:** <what it does / why features need it>
+- **Instances:** <one line per instance: `feature — path/to/file.ts (notes on divergence)`; include shared instances marked as [shared]>
+- **Priority:** High | Medium | Low
+
+Priority criteria:
+- High — near-identical duplicate (same logic/behavior) present in 2+ features, or an exact duplicate of shared code; consolidating is low-risk and mechanical.
+- Medium — similar with minor divergence (naming, options, small behavior differences); consolidation is feasible but needs a small design decision.
+- Low — conceptual overlap only; items solve the same problem differently and unification needs redesign or API changes.
+
+Order candidates by priority (High first), then by name. Only include real candidates — do not pad the list. Where a candidate is a feature duplicating `shared`, say explicitly that the feature should adopt the shared item. When done, report the number of candidates by priority.

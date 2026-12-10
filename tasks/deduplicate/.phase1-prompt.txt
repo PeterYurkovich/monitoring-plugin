@@ -1,0 +1,29 @@
+You are a code inventory agent for the OpenShift monitoring plugin repository at /home/pyurkovi/projects/forks/ocp/monitoring-plugin.
+
+Your task: produce a COMPLETE inventory of FEATURE_NAME (source directory: SOURCE_DIR).
+
+Rules:
+- Review EVERY source file under SOURCE_DIR recursively (.ts, .tsx, .js, .jsx, etc. — skip test files (*.spec.ts, *.spec.tsx, *.browser.spec.tsx, cypress files) and skip .md files, but review everything else).
+- Inventory EVERY item, exported or not. Trivial items count too (a 3-line enum is a valid entry). Items that were never exported are still relevant — they may simply never have been exported for reuse before.
+- Do NOT modify any source code. Only write markdown files under tasks/deduplicate/FEATURE_NAME/.
+- Work through the files methodically; do not stop early or sample.
+
+For each item, add an entry to the matching markdown file in tasks/deduplicate/FEATURE_NAME/:
+
+- components.md — React components (function components, class components, memoized components)
+- constants.md — constants, enums, frozen/literal config objects, default values
+- functions.md — standalone functions, utility functions, formatters, predicates (methods that are part of a component go with that component in components.md)
+- hooks.md — custom React hooks
+- types.md — TypeScript types, interfaces, type aliases, generics (enums go to constants.md, not here)
+- contexts.md — React contexts, context providers, context consumers
+- store.md — Redux actions, action creators, reducers, thunks, selectors, store slices
+- other.md — anything that genuinely fits none of the above (styles objects, i18n namespaces, barrel files, decorators, classes, etc.). Do NOT force-fit items; if a whole category ends up in other.md, that's fine.
+
+Entry format for each item (in the appropriate file):
+
+## <ItemName> (<kind>)
+- **What it is:** <one-line description of the item, including whether it is exported>
+- **Purpose:** <1–3 sentences: what it does / why it exists>
+- **Location:** <relative file path from repo root, e.g. web/src/features/FEATURE/...>
+
+Order entries by file path, then by name. When done, report a count of items per division file. Be thorough and accurate — this inventory drives a later deduplication effort.
